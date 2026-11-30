@@ -1,3 +1,6 @@
+// ---------------------------------------------------------
+//  FILE DATA DENAH KURSI
+// ---------------------------------------------------------
 void simpanKursi() {
     ofstream f(FILE_KURSI);
     for (int i = 0; i < JUMLAH_BARIS; i++) {
@@ -27,7 +30,6 @@ void bacaKursi() {
             if (!(f >> kursi[i][j])) kursi[i][j] = KOSONG;
 }
 
-// ---------- Tampilan denah kursi (baris 132-147 di untar_air.cpp) ----------
 // ---------------------------------------------------------
 //  TAMPILAN
 // ---------------------------------------------------------
@@ -45,7 +47,7 @@ void tampilDenah() {
     cout << "\nKeterangan: X = terisi | A/B/C = terisi + bagasi | . = kosong\n";
 }
 
-// ---------- Validasi huruf kursi (A-F) (baris 191-201 di untar_air.cpp) ----------
+// ---------- Validasi huruf kursi (A-F) 
 char inputHurufKursi(const string &pesan) {
     while (true) {
         cout << pesan;
@@ -56,13 +58,6 @@ char inputHurufKursi(const string &pesan) {
         }
         cout << "  [!] Huruf kursi harus salah satu dari A, B, C, D, E, F.\n";
     }
-}
-
-// ---------- Validasi baris -> kelas (baris 223-227 di untar_air.cpp) ----------
-int kelasDariBaris(int baris) {
-    for (int k = 0; k < 3; k++)
-        if (baris >= BARIS_AWAL[k] && baris <= BARIS_AKHIR[k]) return k;
-    return -1;
 }
 
 // ---------- Menu 1: Mencari info kursi (baris 268-282 di untar_air.cpp) ----------
