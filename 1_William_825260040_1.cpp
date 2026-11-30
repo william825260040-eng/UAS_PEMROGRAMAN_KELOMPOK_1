@@ -60,7 +60,7 @@ char inputHurufKursi(const string &pesan) {
     }
 }
 
-// ---------- Menu 1: Mencari info kursi (baris 268-282 di untar_air.cpp) ----------
+// ---------- Menu 1: Mencari info kursi 
 void cariInfoKursi() {
     cout << "\n=== MENCARI INFO KURSI ===\n";
     int baris = inputAngka("Nomor baris (1-15): ", 1, JUMLAH_BARIS);
