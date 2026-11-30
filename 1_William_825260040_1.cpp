@@ -130,3 +130,74 @@ int hitungKosongKelas(int k) {
             if (kursi[b - 1][j] == KOSONG) jumlah++;
     return jumlah;
 
+void pesanKursi() {
+    cout << "\n=== PEMESANAN KURSI ===\n";
+    tampilHarga();
+    string nama = "";
+    while (nama.empty()) {
+        cout << "\nNama pemesan: ";
+        nama = bacaBaris();
+        if (nama.empty()) cout << "  [!] Nama tidak boleh kosong.\n";
+    }
+    int k = pilihKelas();
+    int kosong = hitungKosongKelas(k);
+    if (kosong == 0) {
+        cout << "\n[ERROR] Semua kursi " << NAMA_KELAS[k] << " sudah penuh.\n";
+        return;
+    }
+    int jumlah = inputAngka("Banyak tiket yang ingin dipesan: ", 1, 1000);
+    if (jumlah > kosong) {
+        cout << "\n[ERROR] Jumlah tiket (" << jumlah << ") melebihi kursi kosong di "
+             << NAMA_KELAS[k] << " (" << kosong << " kursi).\n";
+        return;
+    }
+
+    tampilBagasi();
+    Tiket dipesan[JUMLAH_BARIS * JUMLAH_KOLOM];
+    int i = 0;
+    while (i < jumlah) {
+        cout << "\n--- Tiket " << i + 1 << " dari " << jumlah << " ---\n";
+        int baris = inputAngka("Nomor baris (" + to_string(BARIS_AWAL[k]) + "-" +
+                               to_string(BARIS_AKHIR[k]) + "): ", 1, JUMLAH_BARIS);
+        char huruf = inputHurufKursi("Huruf kursi (A-F): ");
+        if (baris < BARIS_AWAL[k] || baris > BARIS_AKHIR[k]) {
+            cout << "[ERROR] Baris " << baris << " bukan bagian dari " << NAMA_KELAS[k]
+                 << " (baris " << BARIS_AWAL[k] << "-" << BARIS_AKHIR[k] << ").\n";
+            continue;
+        }
+        int kol = HURUF_KURSI.find(huruf);
+        if (kursi[baris - 1][kol] != KOSONG) {
+            cout << "[ERROR] Kursi " << baris << huruf << " sudah terisi. Pilih kursi lain.\n";
+            continue;
+        }
+        char tanda = 'X';
+        if (inputYaTidak("Tambah bagasi? (Y/T): ")) {
+            while (true) {
+                cout << "Pilih bagasi (A/B/C): ";
+                string p = bacaBaris();
+                if (p.size() == 1 && indeksBagasi(toupper(p[0])) >= 0) {
+                    tanda = toupper(p[0]);
+                    break;
+                }
+                cout << "  [!] Pilihan bagasi harus A, B, atau C.\n";
+            }
+        }
+        kursi[baris - 1][kol] = tanda;
+        dipesan[i].baris = baris;
+        dipesan[i].huruf = huruf;
+        dipesan[i].tanda = tanda;
+        i++;
+    }
+    simpanKursi();
+
+    time_t sekarang = time(NULL);
+    char buf[30];
+    strftime(buf, sizeof(buf), "%d-%m-%Y %H:%M:%S", localtime(&sekarang));
+    strukTerakhir = buatStruk(nama, k, dipesan, jumlah, buf);
+
+    cout << "\nPemesanan BERHASIL! Denah kursi terbaru:\n";
+    tampilDenah();
+    cout << strukTerakhir << "\n";
+    tampilStatistik();
+}
+
