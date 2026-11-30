@@ -81,3 +81,40 @@ void cariInfoKursi() {
              << " (" << KET_BAGASI[indeksBagasi(status)] << ").\n";
     }
 }
+
+int indeksBagasi(char tanda) {          // 'A'->0, 'B'->1, 'C'->2, lainnya -> -1
+    if (tanda == 'A') return 0;
+    if (tanda == 'B') return 1;
+    if (tanda == 'C') return 2;
+    return -1;
+
+void bacaPasangan(const string &namaFile, const string kunci[], int nilai[], int n) {
+    ifstream cek(namaFile);
+    if (!cek) {
+        ofstream baru(namaFile);
+        for (int i = 0; i < n; i++) baru << kunci[i] << "=" << nilai[i] << "\n";
+        return;
+    }
+    string baris;
+    while (getline(cek, baris)) {
+        size_t pos = baris.find('=');
+        if (pos == string::npos) continue;
+        string k = trim(baris.substr(0, pos));
+        for (size_t c = 0; c < k.size(); c++) k[c] = toupper(k[c]);
+        int v = atoi(trim(baris.substr(pos + 1)).c_str());
+        for (int i = 0; i < n; i++)
+            if (k == kunci[i]) nilai[i] = v;
+void tampilHarga() {
+    cout << "\nDaftar Harga Tiket:\n";
+    for (int k = 0; k < 3; k++)
+        cout << "  " << k + 1 << ". " << left << setw(26) << NAMA_KELAS[k] << right
+             << " baris " << BARIS_AWAL[k] << "-" << left << setw(2) << BARIS_AKHIR[k]
+             << " : " << rupiah(hargaKelas[k]) << right << "\n";
+}
+
+void tampilBagasi() {
+    cout << "\nPilihan Bagasi:\n";
+    for (int b = 0; b < 3; b++)
+        cout << "  " << KUNCI_BAGASI[b] << ". " << left << setw(10) << KET_BAGASI[b] << right
+             << " = " << rupiah(hargaBagasi[b]) << "\n";
+
